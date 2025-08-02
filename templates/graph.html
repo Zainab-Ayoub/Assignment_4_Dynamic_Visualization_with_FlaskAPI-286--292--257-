@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Data Visualization</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .plot-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .plot-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .plot-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .no-plot {
+            color: #6c757d;
+            font-size: 1.2em;
+            padding: 60px 20px;
+        }
+        
+        .api-info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+            text-align: left;
+        }
+        
+        .api-info h3 {
+            color: #1976d2;
+            margin-top: 0;
+        }
+        
+        .endpoint {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            border-left: 3px solid #4caf50;
+        }
+        
+        .button-group {
+            margin: 30px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 0 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .btn {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Dynamic Data Visualization</h1>
+            <p>Flask API with CSV Upload and Matplotlib Integration</p>
+        </div>
+        
+        <div class="content">
+            <div class="plot-container">
+                <img src="/static/plot.png" alt="Generated Plot" class="plot-image" 
+                     onerror="this.style.display='none'; document.querySelector('.no-plot').style.display='block';">
+                <div class="no-plot" style="display:none;">
+                    <h3>🚫 No Plot Available</h3>
+                    <p>Please generate a plot first using the API endpoints below.</p>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <a href="/" class="btn">🏠 Home</a>
+                <a href="#" onclick="location.reload()" class="btn">🔄 Refresh</a>
+            </div>
+            
+            <div class="api-info">
+                <h3>🔧 API Usage Instructions</h3>
+                <p><strong>Step 1:</strong> Upload your CSV file</p>
+                <div class="endpoint">POST /upload_csv (with file in form-data)</div>
+                
+                <p><strong>Step 2:</strong> Get available columns</p>
+                <div class="endpoint">GET /get_columns</div>
+                
+                <p><strong>Step 3:</strong> Generate plot</p>
+                <div class="endpoint">POST /plot (with JSON: {"x_column": "...", "y_column": "...", "graph_type": "..."})</div>
+                
+                <p><strong>Step 4:</strong> View the result</p>
+                <div class="endpoint">GET /graph (this page)</div>
+                
+                <h4>Supported Graph Types:</h4>
+                <ul>
+                    <li><strong>line</strong> - Line plot with markers</li>
+                    <li><strong>scatter</strong> - Scatter plot</li>
+                    <li><strong>bar</strong> - Bar chart</li>
+                    <li><strong>area</strong> - Area plot</li>
+                </ul>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">API Endpoints</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Graph Types</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">CSV</span>
+                    <span class="stat-label">File Format</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if plot exists and update display accordingly
+            const plotImg = document.querySelector('.plot-image');
+            const noPlot = document.querySelector('.no-plot');
+            
+            plotImg.addEventListener('load', function() {
+                this.style.display = 'block';
+                noPlot.style.display = 'none';
+            });
+            
+            plotImg.addEventListener('error', function() {
+                this.style.display = 'none';
+                noPlot.style.display = 'block';
+            });
+            
+            // Add timestamp to avoid caching issues
+            const timestamp = new Date().getTime();
+            plotImg.src = `/static/plot.png?t=${timestamp}`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+Company Name,Location,Datum,Detail,Status Rocket,Status Mission
+SpaceX,Cape Canaveral,2020-05-30,Falcon 9 Block 5,Success,Success
+NASA,Kennedy Space Center,2021-02-18,Mars Perseverance,Success,Success
+SpaceX,Vandenberg,2019-12-17,Falcon 9 Block 5,Success,Success
+Boeing,Cape Canaveral,2019-12-20,Atlas V 541,Success,Partial Failure
+SpaceX,Cape Canaveral,2020-11-15,Falcon 9 Block 5,Success,Success
+Blue Origin,West Texas,2021-07-20,New Shepard,Success,Success
+Virgin Galactic,New Mexico,2021-07-11,VSS Unity,Success,Success
+SpaceX,Cape Canaveral,2022-03-04,Falcon 9 Block 5,Success,Success
+NASA,Cape Canaveral,2022-11-16,Artemis 1,Success,Success
+SpaceX,Cape Canaveral,2023-04-20,Starship,Failure,Failure
+NASA,Cape Canaveral,2023-08-15,Parker Solar Probe,Success,Success
+Boeing,Cape Canaveral,2023-09-10,Starliner Test,Success,Partial Failure
+SpaceX,Vandenberg,2023-10-05,Falcon Heavy,Success,Success
+Blue Origin,West Texas,2023-11-12,New Shepard NS-24,Success,Success
+Virgin Galactic,New Mexico,2023-12-01,VSS Unity Flight,Success,Success
+NASA,Kennedy Space Center,2024-01-15,Europa Clipper,Success,Success
+SpaceX,Cape Canaveral,2024-02-20,Crew Dragon Demo,Success,Success
+Boeing,Cape Canaveral,2024-03-08,Atlas V NROL,Success,Success
+SpaceX,Starbase Texas,2024-04-12,Starship IFT-3,Failure,Failure
+NASA,Cape Canaveral,2024-05-18,James Webb Telescope,Success,Success
